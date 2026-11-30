@@ -22,9 +22,11 @@ Updating the application will not affect existing event polling configurations, 
 
 Once in the updated application, the admin should navigate to the setup form. The setup form includes an option for "HEC Event Collector", which enables push event delivery. After this is selected, the Splunk admin needs to enable HEC event collection in the Splunk settings, which can be done following Splunk instructions [here](https://help.splunk.com/en/splunk-enterprise/get-started/get-data-in/10.6/get-data-with-http-event-collector/set-up-and-use-http-event-collector-in-splunk-web).
 
+![Bitwarden Splunk app setup page with HEC Event Collector selected](images/splunk-app-setup-hec.png)
+
 **Important note**: when creating the HEC token, ensure its **Source type** is set to `bitwarden:events` (see image below). The Bitwarden Splunk app's dashboards will only display events with this source type. If the source type isn't set, events are indexed with the default `httpevent` source type and will not appear in the dashboards. See [Pushed events do not appear in the dashboards](#pushed-events-do-not-appear-in-the-dashboards).
 
-![alt text](image.png)
+![HEC token source type set to bitwarden:events](images/hec-token-source-type.png)
 
 As you are completing the HEC setup, take note of both the HEC endpoint and authentication token, and proceed to the next step where push delivery is configured in the Bitwarden Admin Console.
 
@@ -34,7 +36,7 @@ In case finding your HEC endpoint isn't obvious: it should look like the followi
 
 Login to the Bitwarden Admin Console as a member of the Organization you wish to receive event data for. From there, navigate to the "Integrations" page, then to the "Event management" tab. Locate the Splunk option in the list, and click "Connect Splunk".
 
-![alt text](image-1.png)
+![Connect Splunk form in the Bitwarden Admin Console](images/admin-console-connect-splunk.png)
 
 The configuration form requires the HEC endpoint and authentication token received from Splunk in the step before. Enter them and save the configuration.
 

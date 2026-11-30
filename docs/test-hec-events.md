@@ -20,11 +20,11 @@ The code to be removed specifically is all references of `.AddSsrfProtection()` 
 
 Follow the Splunk [documentation](https://help.splunk.com/en/splunk-enterprise/get-started/get-data-in/9.2/get-data-with-http-event-collector/set-up-and-use-http-event-collector-in-splunk-web#ariaid-title5) to enable HEC on your instance, and create a token for authenticating requests. Ensure that the "Enable SSL" checkbox is unchecked (shown below), since we're sending requests across http.
 
-![alt text](images/image.png)
+![HEC global settings with SSL disabled](images/hec-global-settings.png)
 
 When creating the token, set its **Source type** to `bitwarden:events` (shown below). This is required for the app's dashboards to display the events, as they only search for events with `sourcetype="bitwarden:events"`.
 
-![alt text](image.png)
+![HEC token source type set to bitwarden:events](images/hec-token-source-type.png)
 
 Once you have enabled HEC and received a token, proceed to the next step.
 
@@ -49,4 +49,4 @@ index=* sourcetype="bitwarden:events"
 
 When logs are retrieved, you have successfully setup and received event data using HEC! Verify that fields such as `type`, `typeName`, `deviceName`, `ipAddress` and `actingUserEmail` are present on the events, then open the app's dashboards (e.g. "Bitwarden Vault Item Events") and confirm they populate.
 
-![alt text](images/image-1.png)
+![Bitwarden events in Splunk search results](images/hec-test-search-results.png)
