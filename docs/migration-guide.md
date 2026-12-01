@@ -14,7 +14,7 @@ In order to migrate Bitwarden Organization logs from a polling configuration to 
 
 ### 1. Update the Bitwarden Splunk application
 
-Splunk admins need to update to any version after `v2.2.0` through Splunkbase. The download happens in place on their instance and does not require uninstalling their existing version of the Bitwarden Splunk application.
+Splunk admins need to update the app to any version `v2.2.0` or later through Splunkbase. The download happens in place on their instance and does not require uninstalling their existing version of the Bitwarden Splunk application.
 
 Updating the application will not affect existing event polling configurations, events will continue to be polled just as before the update.
 
@@ -30,7 +30,7 @@ Once in the updated application, the admin should navigate to the setup form. Th
 
 As you are completing the HEC setup, take note of both the HEC endpoint and authentication token, and proceed to the next step where push delivery is configured in the Bitwarden Admin Console.
 
-In case finding your HEC endpoint isn't obvious: it should look like the following: `https://<your_splunk_hostname>:<hec_port>/services/collector/raw`, where `hec_port` is typically 8088 by default and `your_splunk_hostname` will vary.
+In case finding your HEC endpoint isn't obvious: it should look like the following: `https://<your_splunk_hostname>:<hec_port>/services/collector/raw`, where `hec_port` is typically 8088 by default and `your_splunk_hostname` will vary. **Note that the `/services/collector/raw` endpoint must be used in order for events to be delivered properly.**
 
 ### 3. Complete setup for event push delivery in Bitwarden Admin Console
 
