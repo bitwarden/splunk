@@ -8,29 +8,39 @@ Past versions of the Splunk application exclusively used a polling model, where 
 
 In order to migrate Bitwarden Organization logs from a polling configuration to a push based configuration, admins will complete the following (each step detailed below):
 
-1. [Update the Bitwarden Splunk application](#update-the-bitwarden-splunk-application)
-2. [Bitwarden Splunk application: Configure event push delivery (HEC setup)](#bitwarden-splunk-application-configure-event-push-delivery-hec-setup)
-3. [Bitwarden Admin Console: Complete setup for event push delivery](#bitwarden-admin-console-complete-set-up-for-event-push-delivery)
+1. [Update the Bitwarden Splunk application](#1-update-the-bitwarden-splunk-application)
+2. [Configure event push delivery in Bitwarden Splunk application](#2-configure-event-push-delivery-in-bitwarden-splunk-application)
+3. [Complete setup for event push delivery in Bitwarden Admin Console](#3-complete-setup-for-event-push-delivery-in-bitwarden-admin-console)
 
-### Update the Bitwarden Splunk application
+### 1. Update the Bitwarden Splunk application
 
-Splunk admins need to update to any version after [TODO: add version number here] through Splunkbase. The download happens in place on their instance and does not require uninstalling their existing version of the Bitwarden Splunk application.
+Splunk admins need to update the app to any version `v2.2.0` or later through Splunkbase. The download happens in place on their instance and does not require uninstalling their existing version of the Bitwarden Splunk application.
 
 Updating the application will not affect existing event polling configurations, events will continue to be polled just as before the update.
 
-### Bitwarden Splunk application: Configure event push delivery (HEC setup)
+### 2. Configure event push delivery in Bitwarden Splunk application
 
-Once in the updated application, the admin should navigate to the setup form. The setup form includes an option for "push" event delivery. Select it, and the form will assist the admin in ensuring that their Splunk instance is properly configured to receive events using the Http Event Collector (HEC).
+Once in the updated application, the admin should navigate to the setup form. The setup form includes an option for "HEC Event Collector", which enables push event delivery. After this is selected, the Splunk admin needs to enable HEC event collection in the Splunk settings, which can be done following Splunk instructions [here](https://help.splunk.com/en/splunk-enterprise/get-started/get-data-in/10.6/get-data-with-http-event-collector/set-up-and-use-http-event-collector-in-splunk-web).
 
-Take note of both the HEC endpoint and authentication token, and proceed to the next step where push delivery is configured in the Bitwarden Admin Console.
+![Bitwarden Splunk app setup page with HEC Event Collector selected](images/splunk-app-setup-hec.png)
 
-### Bitwarden Admin Console: Complete setup for event push delivery
+**Important note**: when creating the HEC token, ensure its **Source type** is set to `bitwarden:events` (see image below). The Bitwarden Splunk app's dashboards will only display events with this source type. If the source type isn't set, events are indexed with the default `httpevent` source type and will not appear in the dashboards. See [Pushed events do not appear in the dashboards](#pushed-events-do-not-appear-in-the-dashboards).
+
+![HEC token source type set to bitwarden:events](images/hec-token-source-type.png)
+
+As you are completing the HEC setup, take note of both the HEC endpoint and authentication token, and proceed to the next step where push delivery is configured in the Bitwarden Admin Console.
+
+In case finding your HEC endpoint isn't obvious: it should look like the following: `https://<your_splunk_hostname>:<hec_port>/services/collector/raw`, where `hec_port` is typically 8088 by default and `your_splunk_hostname` will vary. **Note that the `/services/collector/raw` endpoint must be used in order for events to be delivered properly.**
+
+### 3. Complete setup for event push delivery in Bitwarden Admin Console
 
 Login to the Bitwarden Admin Console as a member of the Organization you wish to receive event data for. From there, navigate to the "Integrations" page, then to the "Event management" tab. Locate the Splunk option in the list, and click "Connect Splunk".
 
+![Connect Splunk form in the Bitwarden Admin Console](images/admin-console-connect-splunk.png)
+
 The configuration form requires the HEC endpoint and authentication token received from Splunk in the step before. Enter them and save the configuration.
 
-You have now successfully configured Bitwarden to push Organization event data into your Splunk instance! 
+You have now successfully configured Bitwarden to push Organization event data into your Splunk instance!
 
 Follow the Bitwarden Help Center [documentation](TODO) if necessary.
 
@@ -42,11 +52,23 @@ For either configuration type, you will know event data is being properly delive
 
 #### Poll Configurations
 
-Upon completing the setup form for polling event data in the Bitwarden Splunk application, the application will begin polling Bitwarden endpoints for event data. 
+Upon completing the setup form for polling event data in the Bitwarden Splunk application, the application will begin polling Bitwarden endpoints for event data.
 
 #### Push Configurations
 
-Upon completing the configuration in Bitwarden's Admin Console for the Organization of your choice, the Bitwarden platform will begin to push events into your Splunk instance. 
+Upon completing the configuration in Bitwarden's Admin Console for the Organization of your choice, the Bitwarden platform will begin to push events into your Splunk instance.
+
+Pushed events have a different structure from polled events (event fields are nested under `event`, and user details under `event.enrichment_details`). The application maps these onto the same field names used by polled events, so the dashboards display both together.
+
+#### Pushed events do not appear in the dashboards
+
+If pushed events can be found in Splunk search but the dashboards remain empty, check the source type of the events:
+
+```
+index=* "bw_serviceName" | stats count by index, sourcetype
+```
+
+If the source type is anything other than `bitwarden:events` (typically `httpevent`), edit the HEC token in Splunk (Settings > Data Inputs > HTTP Event Collector) and set its source type to `bitwarden:events`. Only events received after the change will appear in the dashboards.
 
 ### Duplicate or Lost Events
 
