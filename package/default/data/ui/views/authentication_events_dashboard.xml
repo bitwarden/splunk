@@ -98,7 +98,7 @@
       <chart>
         <title>Top Failed Log In Attempts</title>
         <search>
-          <query>`bitwarden_event_logs_index` sourcetype="bitwarden:events" (type=1005 OR type=1006) | stats count by $top_users_by$ | sort - count</query>
+          <query>`bitwarden_event_logs_index` sourcetype="bitwarden:events" (type=1005 OR type=1006) | eval top_user=case($top_users_by|s$=="actingUserId", actingUserId, $top_users_by|s$=="actingUserName", actingUserName, true(), actingUserEmail) | stats count by top_user | sort - count</query>
           <earliest>$timeframe.earliest$</earliest>
           <latest>$timeframe.latest$</latest>
         </search>
@@ -117,7 +117,7 @@
       <chart>
         <title>Top Successful Log In Attempts</title>
         <search>
-          <query>`bitwarden_event_logs_index` sourcetype="bitwarden:events" type=1000 | stats count by $top_users_by$ | sort - count</query>
+          <query>`bitwarden_event_logs_index` sourcetype="bitwarden:events" type=1000 | eval top_user=case($top_users_by|s$=="actingUserId", actingUserId, $top_users_by|s$=="actingUserName", actingUserName, true(), actingUserEmail) | stats count by top_user | sort - count</query>
           <earliest>$timeframe.earliest$</earliest>
           <latest>$timeframe.latest$</latest>
         </search>
