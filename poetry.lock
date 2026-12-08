@@ -1433,22 +1433,22 @@ wheel = "0.46.3"
 
 [[package]]
 name = "splunk-sdk"
-version = "3.0.0"
+version = "3.0.2"
 description = "Splunk Software Development Kit for Python"
 optional = false
 python-versions = ">=3.13"
 groups = ["main"]
 files = [
-    {file = "splunk_sdk-3.0.0-py3-none-any.whl", hash = "sha256:e70c08f7370c3ff38a41ea0c014fc1fff360818718d76e7eb2b75e42c6189cf4"},
-    {file = "splunk_sdk-3.0.0.tar.gz", hash = "sha256:9e2c0be4ada75c6cb536c3add636fe634d31b670c141f2a59dcf8d623753e192"},
+    {file = "splunk_sdk-3.0.2-py3-none-any.whl", hash = "sha256:513ed795ba7bc18bc51baa0a7b6ceb27028e4eb227018c111da27658930a364e"},
+    {file = "splunk_sdk-3.0.2.tar.gz", hash = "sha256:9cc96de5a35a5fdd777138f76d62b03c190d26a62068ff9d8de03ebf2e4589c6"},
 ]
 
 [package.extras]
-ai = ["httpx (==0.28.1)", "langchain (>=1.2.18)", "mcp (>=1.27.1)", "pydantic (>=2.13.4)"]
-anthropic = ["langchain-anthropic (>=1.4.3)", "splunk-sdk[ai] (>=2.1.1)"]
+ai = ["httpx (>=0.28.1)", "langchain (>=1.5.2)", "mcp (>=1.30.0,<2.0.0)", "pydantic (>=2.13.5,<2.14.0)"]
+anthropic = ["langchain-anthropic (>=1.7.12)", "splunk-sdk[ai] (>=3.0.1)"]
 compat = ["six (>=1.17.0)"]
-google = ["google-auth (>=2.52.0)", "langchain-google-genai (==4.2.2)", "splunk-sdk[ai] (>=2.1.1)"]
-openai = ["langchain-openai (>=1.2.1)", "splunk-sdk[ai] (>=2.1.1)"]
+google = ["google-auth (>=2.62.2)", "langchain-google-genai (>=4.5.2)", "splunk-sdk[ai] (>=3.0.1)"]
+openai = ["langchain-openai (>=1.8.5)", "splunk-sdk[ai] (>=3.0.1)"]
 
 [[package]]
 name = "splunktaucclib"
@@ -1564,4 +1564,4 @@ test = ["pytest (>=6.0.0)", "setuptools (>=77)"]
 [metadata]
 lock-version = "2.1"
 python-versions = ">=3.13, <3.14"
-content-hash = "907237976ae99cb6a9f12ad22dd97282d6a51557e7ff63b331c92780dfe38c48"
+content-hash = "01f74df211fde09c03455e9070eabf5f78f43c5bb526f2b3bd7777744ce6d105"
