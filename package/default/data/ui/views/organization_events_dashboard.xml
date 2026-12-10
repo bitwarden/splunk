@@ -98,7 +98,7 @@
       <chart>
         <title>Top Organization Event Users</title>
         <search>
-          <query>`bitwarden_event_logs_index` sourcetype="bitwarden:events" <![CDATA[(type>=1300 AND type<1800)]]> | stats count by $top_users_by$ | sort - count</query>
+          <query>`bitwarden_event_logs_index` sourcetype="bitwarden:events" <![CDATA[(type>=1300 AND type<1800)]]> | eval top_user=case($top_users_by|s$=="actingUserId", actingUserId, $top_users_by|s$=="actingUserName", actingUserName, true(), actingUserEmail) | stats count by top_user | sort - count</query>
           <earliest>$timeframe.earliest$</earliest>
           <latest>$timeframe.latest$</latest>
         </search>
