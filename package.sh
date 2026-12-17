@@ -183,8 +183,8 @@ rm -rf package/appserver/static/setup/*
 # Build, Package
 ## Build UI frontend
 pushd ui || exit
-npm install
-npm run build
+pnpm install --frozen-lockfile
+pnpm run build
 popd || exit
 cp ui/dist/setup/{scripts.js,runtime.js,polyfills.js,main.js,styles.css} package/appserver/static/setup
 ## Build Python app

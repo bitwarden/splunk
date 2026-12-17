@@ -28,7 +28,7 @@ The app consists of two main components:
 -   **Settings Management**: Manages Bitwarden API credentials and collection preferences
 -   **Dashboard Integration**: Provides a seamless configuration experience within Splunk
 -   Built with Angular and Tailwind CSS
--   Dependencies are managed by npm
+-   Dependencies are managed by [pnpm](https://pnpm.io), pinned through the `packageManager` field in `ui/package.json`. Run `corepack enable` once so Corepack provides the pinned pnpm version, then use `pnpm install` and `pnpm start` from `ui/`
 
 ## Project Structure
 
