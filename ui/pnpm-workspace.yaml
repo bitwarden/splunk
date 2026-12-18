@@ -1,0 +1,20 @@
+# pnpm project settings. This is a single package, not a workspace: there is no
+# `packages` field. pnpm reads settings such as allowBuilds from this file.
+
+# Supply-chain hardening: only install versions published at least 7 days ago.
+minimumReleaseAge: 10080
+
+# Dependency lifecycle scripts are blocked unless explicitly allowed here. The UI
+# installs and builds with every entry below set to false. Only set `true` for a
+# package that fails without its script, and say why.
+allowBuilds:
+    # Angular build tooling's bundler. Its postinstall only validates the binary
+    # from its platform-specific optional dependency.
+    esbuild: false
+    # Ship prebuilt binaries; the install script only builds from source when
+    # none matches the platform.
+    "@parcel/watcher": false
+    lmdb: false
+    msgpackr-extract: false
+    # macOS-only file watcher used by the dev server; ships a prebuilt binary.
+    fsevents: false
