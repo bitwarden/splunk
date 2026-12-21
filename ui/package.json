@@ -35,7 +35,7 @@
     "@babel/runtime": "7.29.2",
     "@tailwindcss/forms": "0.5.9",
     "@tailwindcss/postcss": "4.3.1",
-    "@types/jasmine": "6.0.0",
+    "@types/jasmine": "7.0.0",
     "@types/jquery": "4.0.0",
     "husky": "9.1.7",
     "jasmine-core": "6.3.0",
