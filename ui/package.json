@@ -29,8 +29,8 @@
     "zone.js": "0.16.4"
   },
   "devDependencies": {
-    "@angular-devkit/build-angular": "21.2.26",
-    "@angular/cli": "21.2.26",
+    "@angular-devkit/build-angular": "22.3.2",
+    "@angular/cli": "22.3.2",
     "@angular/compiler-cli": "21.2.25",
     "@babel/runtime": "7.29.2",
     "@tailwindcss/forms": "0.5.9",
